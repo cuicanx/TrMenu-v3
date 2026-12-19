@@ -5,11 +5,10 @@ plugins {
     java
     idea
     kotlin("jvm") version "2.3.0"
-    // [kibi 26.x 真适配] 3.0.4 生成 TabooLib 6.3 共享运行时所需的
-    // META-INF/taboolib/manifest.properties，替代旧式 env.properties 引导。
-    // 旧 2.0.40 产物只有 env.properties，6.3 的 minecraft-i18n 模块会把
-    // Properties 当 JSON 语言资源解析，导致 MinecraftLanguage 启动警告。
-    id("io.izzel.taboolib") version "3.0.4"
+    // [kibi 26.x 真适配] 2.0.40 起支持 NMSProxyPackager（PR #43），
+    // 会把 @NMSProxy / nmsProxy 实现类写入 META-INF/taboolib/nms-proxy/index，
+    // 供 6.3 在 26.x 做运行时 NMS 译名转译。2.0.27 无此能力。
+    id("io.izzel.taboolib") version "2.0.40"
 }
 
 // 这段。一言难尽，但我不想动 (依托)
